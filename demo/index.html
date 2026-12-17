@@ -1,0 +1,2136 @@
+<!doctype html>
+<html lang="en" data-page-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="HumanCAPTCHA v1.1.0 - Traffic lights are boring. A zero-dependency Shadow DOM CAPTCHA widget with 42 questions, 10 unwinnable Impossible challenges, Proof-of-Work, and optional HMAC server verification."
+    />
+    <meta name="author" content="George Kapsalakos" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="HumanCAPTCHA v1.1.0 - Prove That You Are Human" />
+    <meta
+      property="og:description"
+      content="Traffic lights are boring. Drop-in TypeScript Shadow DOM CAPTCHA with 42 questions, 10 unwinnable Impossible challenges, Proof-of-Work, and optional server verification."
+    />
+    <meta property="og:url" content="https://kapsaloco.github.io/HumanCAPTCHA/" />
+    <meta property="og:site_name" content="HumanCAPTCHA" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="HumanCAPTCHA v1.1.0 - Prove That You Are Human" />
+    <meta
+      name="twitter:description"
+      content="Zero-dependency Shadow DOM CAPTCHA with 42 questions, 10 Impossible challenges, downloadable Certificates of Humanity, and optional server verification."
+    />
+    <link rel="canonical" href="https://kapsaloco.github.io/HumanCAPTCHA/" />
+    <title>HumanCAPTCHA v1.1.0 - Prove That You Are Human</title>
+    <link rel="icon" type="image/svg+xml" href="../src/assets/human-captcha-icon.svg" />
+    <link rel="stylesheet" href="./demo.css" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("hc-page-theme");
+          var dark =
+            saved === "dark" ||
+            (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          document.documentElement.dataset.pageTheme = dark ? "dark" : "light";
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="HumanCAPTCHA Home">
+          <img
+            src="../src/assets/human-captcha-icon.svg"
+            alt=""
+            class="brand-logo"
+            width="28"
+            height="28"
+          />
+          <span class="brand-name">HumanCAPTCHA</span>
+          <span class="version-pill">v1.1.0</span>
+        </a>
+
+        <div class="header-right">
+          <nav class="site-nav" aria-label="Primary navigation">
+            <a href="#playground">Try It</a>
+            <a href="#quick-start">Install</a>
+            <a href="#question-bank">Questions</a>
+            <a href="#api-reference">API</a>
+            <a href="#faq">Q&amp;A</a>
+            <a
+              class="nav-github"
+              href="https://github.com/kapsaloco/HumanCAPTCHA"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub
+              <span class="sr-only"> (opens in a new tab)</span>
+            </a>
+          </nav>
+
+          <button
+            id="btn-page-theme"
+            type="button"
+            class="theme-toggle-btn"
+            aria-label="Switch to dark mode"
+            aria-pressed="false"
+            title="Toggle page light/dark mode"
+          >
+            <svg
+              class="theme-icon theme-icon--sun"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="10" cy="10" r="3.5" />
+              <path d="M10 2.5v1.8M10 15.7v1.8M2.5 10h1.8M15.7 10h1.8M4.7 4.7l1.3 1.3M14 14l1.3 1.3M15.3 4.7L14 6M6 14l-1.3 1.3" />
+            </svg>
+            <svg
+              class="theme-icon theme-icon--moon"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M16.5 11.8A6.5 6.5 0 0 1 8.2 3.5a6.5 6.5 0 1 0 8.3 8.3z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- Hero -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero-inner">
+          <div>
+            <h1 id="hero-title">
+              Prove that you are human.
+              <span class="hero-accent">Whatever that means.</span>
+            </h1>
+            <p class="hero-lead">Try HumanCAPTCHA, a drop-in verification widget with a sense of humor.</p>
+            <div class="hero-install">
+              <h2>Drop It Into Your Website</h2>
+              <div class="inline-code-box">
+                <pre class="code-block code-block--compact"><code>npm install human-captcha</code></pre>
+                <button type="button" class="copy-btn-abs" data-copy-target="step-install-code" aria-label="Copy npm install command">Copy</button>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-sm btn-primary" data-copy-target="code-snippet">Copy Snippet</button>
+                <a class="btn btn-sm" href="#quick-start">View Setup Guide</a>
+              </div>
+            </div>
+          </div>
+
+          <section id="playground" class="panel stage-card" aria-labelledby="playground-heading" tabindex="-1">
+            <h2 id="playground-heading">Try HumanCAPTCHA</h2>
+            <div id="stage" class="stage" data-theme="light">
+              <div id="captcha"></div>
+            </div>
+            <div class="playground-tools">
+              <button
+                type="button"
+                class="playground-settings-trigger"
+                popovertarget="configuration"
+                aria-haspopup="dialog"
+              >
+                Customize the widget
+              </button>
+              <div id="configuration" class="settings-drawer" popover role="dialog" aria-labelledby="settings-heading">
+                <div class="settings-drawer-header">
+                  <h3 id="settings-heading">Widget Settings</h3>
+                  <button type="button" class="btn btn-sm" popovertarget="configuration" popovertargetaction="hide" autofocus>
+                    Close
+                  </button>
+                </div>
+                <div class="settings-drawer-content">
+                  <div
+                    class="segmented-control segmented-control--compact"
+                    role="group"
+                    aria-label="Preview mode"
+                  >
+                    <button
+                      type="button"
+                      class="seg-btn seg-btn--active"
+                      data-preview-opt="actual"
+                      aria-pressed="true"
+                    >
+                      Normal Mode
+                    </button>
+                    <button
+                      type="button"
+                      class="seg-btn"
+                      data-preview-opt="demo"
+                      aria-pressed="false"
+                    >
+                      Comedy Mode
+                    </button>
+                  </div>
+                  <div class="config-form">
+                    <!-- Custom Styled Accessible Difficulty Dropdown -->
+                    <div class="field">
+                      <span id="difficulty-label" class="field-label">Difficulty</span>
+                      <div class="diff-select" id="difficulty-dropdown">
+                        <button
+                          id="difficulty-trigger"
+                          type="button"
+                          class="diff-trigger"
+                          role="combobox"
+                          aria-haspopup="listbox"
+                          aria-expanded="false"
+                          aria-controls="difficulty-listbox"
+                          aria-labelledby="difficulty-label difficulty-trigger"
+                          aria-describedby="difficulty-hint"
+                        >
+                          <span class="diff-trigger-main">
+                            <span id="difficulty-trigger-icon" class="diff-icon diff-icon--random" aria-hidden="true">
+                              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M2 4.5h2.3c1.1 0 1.9.6 2.5 1.5l2.4 4c.6.9 1.4 1.5 2.5 1.5H14" />
+                                <path d="M12 9.5l2 2-2 2" />
+                                <path d="M2 11.5h2.3c1.1 0 1.9-.6 2.5-1.5l2.4-4c.6-.9 1.4-1.5 2.5-1.5H14" />
+                                <path d="M12 2.5l2 2-2 2" />
+                              </svg>
+                            </span>
+                            <span class="diff-trigger-text">
+                              <span id="difficulty-trigger-name" class="diff-opt-name">Random</span>
+                              <span id="difficulty-trigger-sub" class="diff-opt-sub">Don't Lie</span>
+                            </span>
+                          </span>
+                          <svg
+                            class="diff-chevron"
+                            viewBox="0 0 16 16"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="M4 6l4 4 4-4" />
+                          </svg>
+                        </button>
+
+                        <ul
+                          id="difficulty-listbox"
+                          class="diff-menu"
+                          role="listbox"
+                          aria-labelledby="difficulty-label"
+                          hidden
+                        >
+                          <li
+                            id="diff-opt-random"
+                            class="diff-option diff-option--selected"
+                            role="option"
+                            data-diff-value="random"
+                            aria-selected="true"
+                          >
+                            <span class="diff-icon diff-icon--random" aria-hidden="true">
+                              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M2 4.5h2.3c1.1 0 1.9.6 2.5 1.5l2.4 4c.6.9 1.4 1.5 2.5 1.5H14" />
+                                <path d="M12 9.5l2 2-2 2" />
+                                <path d="M2 11.5h2.3c1.1 0 1.9-.6 2.5-1.5l2.4-4c.6-.9 1.4-1.5 2.5-1.5H14" />
+                                <path d="M12 2.5l2 2-2 2" />
+                              </svg>
+                            </span>
+                            <span class="diff-opt-copy">
+                              <span class="diff-opt-name">Random</span>
+                              <span class="diff-opt-sub">Don't Lie · All Difficulties</span>
+                            </span>
+                            <svg class="diff-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                              <path d="M3.5 8.5l3 3 6-6.5" />
+                            </svg>
+                          </li>
+
+                          <li
+                            id="diff-opt-easy"
+                            class="diff-option"
+                            role="option"
+                            data-diff-value="easy"
+                            aria-selected="false"
+                          >
+                            <span class="diff-icon diff-icon--easy" aria-hidden="true">
+                              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="8" cy="8" r="6" />
+                                <path d="M5.75 6.75h.01M10.25 6.75h.01" stroke-width="2" />
+                                <path d="M5.5 9.75c.65 1 1.5 1.5 2.5 1.5s1.85-.5 2.5-1.5" />
+                              </svg>
+                            </span>
+                            <span class="diff-opt-copy">
+                              <span class="diff-opt-name">Easy</span>
+                              <span class="diff-opt-sub">Casual Human</span>
+                            </span>
+                            <svg class="diff-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                              <path d="M3.5 8.5l3 3 6-6.5" />
+                            </svg>
+                          </li>
+
+                          <li
+                            id="diff-opt-medium"
+                            class="diff-option"
+                            role="option"
+                            data-diff-value="medium"
+                            aria-selected="false"
+                          >
+                            <span class="diff-icon diff-icon--medium" aria-hidden="true">
+                              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M8 2L3 4.2v3.6c0 3.2 2.1 5.4 5 6.4 2.9-1 5-3.2 5-6.4V4.2L8 2z" />
+                                <path d="M5.8 8.2l1.5 1.5 3-3.2" />
+                              </svg>
+                            </span>
+                            <span class="diff-opt-copy">
+                              <span class="diff-opt-name">Medium</span>
+                              <span class="diff-opt-sub">Certified Human</span>
+                            </span>
+                            <svg class="diff-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                              <path d="M3.5 8.5l3 3 6-6.5" />
+                            </svg>
+                          </li>
+
+                          <li
+                            id="diff-opt-hard"
+                            class="diff-option"
+                            role="option"
+                            data-diff-value="hard"
+                            aria-selected="false"
+                          >
+                            <span class="diff-icon diff-icon--hard" aria-hidden="true">
+                              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 3h6v3.5a3 3 0 0 1-6 0V3z" />
+                                <path d="M5 4.2H3.2a1 1 0 0 0-1 1v.5A2.3 2.3 0 0 0 4.5 8H5" />
+                                <path d="M11 4.2h1.8a1 1 0 0 1 1 1v.5A2.3 2.3 0 0 1 11.5 8H11" />
+                                <path d="M8 9.5v2.8M5.5 13.5h5" />
+                              </svg>
+                            </span>
+                            <span class="diff-opt-copy">
+                              <span class="diff-opt-name">Hard</span>
+                              <span class="diff-opt-sub">Ranked Human</span>
+                            </span>
+                            <svg class="diff-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                              <path d="M3.5 8.5l3 3 6-6.5" />
+                            </svg>
+                          </li>
+
+                          <li
+                            id="diff-opt-impossible"
+                            class="diff-option"
+                            role="option"
+                            data-diff-value="impossible"
+                            aria-selected="false"
+                          >
+                            <span class="diff-icon diff-icon--impossible" aria-hidden="true">
+                              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M8 2.2c-3 0-5.2 2.1-5.2 4.9 0 1.8.9 3.2 2.2 4v1.7a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1.7c1.3-.8 2.2-2.2 2.2-4 0-2.8-2.2-4.9-5.2-4.9z" />
+                                <path d="M6 7.5h.01M10 7.5h.01" stroke-width="2.1" />
+                                <path d="M6.8 11.4v2.4M9.2 11.4v2.4" />
+                              </svg>
+                            </span>
+                            <span class="diff-opt-copy">
+                              <span class="diff-opt-name">Impossible</span>
+                              <span class="diff-opt-sub">Zero Survivors</span>
+                            </span>
+                            <svg class="diff-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                              <path d="M3.5 8.5l3 3 6-6.5" />
+                            </svg>
+                          </li>
+                        </ul>
+                      </div>
+                      <span id="difficulty-hint" class="field-hint">
+                        Pulls randomly from 34 standard questions (excludes Impossible).
+                      </span>
+                    </div>
+
+                    <div class="field field--slider">
+                      <div class="slider-label-row">
+                        <label for="question-count-range">Questions Per Check</label>
+                        <span id="question-count-pill" class="count-pill">4 questions</span>
+                      </div>
+                      <input
+                        id="question-count-range"
+                        type="range"
+                        min="1"
+                        max="34"
+                        value="4"
+                        step="1"
+                        aria-valuetext="4 questions"
+                      />
+                      <div class="slider-scale" aria-hidden="true">
+                        <span>1</span>
+                        <span id="question-count-default-note">Default: 4</span>
+                        <span id="question-count-max">34</span>
+                      </div>
+                    </div>
+
+                    <details class="settings-group">
+                      <summary>Appearance and layout</summary>
+                      <div class="config-form">
+                        <div class="config-controls-row">
+                          <div class="field">
+                            <span id="theme-group-label" class="field-label">Widget Theme</span>
+                            <div
+                              class="segmented-control segmented-control--three"
+                              role="group"
+                              aria-labelledby="theme-group-label"
+                            >
+                              <button
+                                type="button"
+                                class="seg-btn seg-btn--active"
+                                data-theme-opt="light"
+                                aria-pressed="true"
+                              >
+                                Light
+                              </button>
+                              <button
+                                type="button"
+                                class="seg-btn"
+                                data-theme-opt="dark"
+                                aria-pressed="false"
+                              >
+                                Dark
+                              </button>
+                              <button
+                                type="button"
+                                class="seg-btn"
+                                data-theme-opt="auto"
+                                aria-pressed="false"
+                              >
+                                Auto
+                              </button>
+                            </div>
+                          </div>
+
+                          <div class="field">
+                            <span id="mode-group-label" class="field-label">Display Mode</span>
+                            <div
+                              class="segmented-control"
+                              role="group"
+                              aria-labelledby="mode-group-label"
+                            >
+                              <button
+                                type="button"
+                                class="seg-btn seg-btn--active"
+                                data-mode-opt="modal"
+                                aria-pressed="true"
+                              >
+                                Modal
+                              </button>
+                              <button
+                                type="button"
+                                class="seg-btn"
+                                data-mode-opt="inline"
+                                aria-pressed="false"
+                              >
+                                Inline
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Accent Color Gradient Swatches -->
+                        <div class="field">
+                          <div class="slider-label-row">
+                            <span id="accent-group-label" class="field-label">Accent Color</span>
+                            <span id="accent-color-label" class="accent-name-pill">Blue</span>
+                          </div>
+                          <div
+                            class="color-swatch-row"
+                            role="group"
+                            aria-labelledby="accent-group-label"
+                          >
+                            <button
+                              type="button"
+                              class="color-swatch color-swatch--blue color-swatch--active"
+                              data-accent-opt="blue"
+                              aria-label="Blue gradient"
+                              aria-pressed="true"
+                              title="Blue (default)"
+                            >
+                              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M3.5 8.5l3 3 6-6.5" />
+                              </svg>
+                            </button>
+                            <button
+                              type="button"
+                              class="color-swatch color-swatch--black"
+                              data-accent-opt="black"
+                              aria-label="Black gradient"
+                              aria-pressed="false"
+                              title="Black"
+                            >
+                              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M3.5 8.5l3 3 6-6.5" />
+                              </svg>
+                            </button>
+                            <button
+                              type="button"
+                              class="color-swatch color-swatch--red"
+                              data-accent-opt="red"
+                              aria-label="Red gradient"
+                              aria-pressed="false"
+                              title="Red"
+                            >
+                              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M3.5 8.5l3 3 6-6.5" />
+                              </svg>
+                            </button>
+                            <button
+                              type="button"
+                              class="color-swatch color-swatch--green"
+                              data-accent-opt="green"
+                              aria-label="Green gradient"
+                              aria-pressed="false"
+                              title="Green"
+                            >
+                              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M3.5 8.5l3 3 6-6.5" />
+                              </svg>
+                            </button>
+                            <button
+                              type="button"
+                              class="color-swatch color-swatch--pink"
+                              data-accent-opt="pink"
+                              aria-label="Pink gradient"
+                              aria-pressed="false"
+                              title="Pink"
+                            >
+                              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M3.5 8.5l3 3 6-6.5" />
+                              </svg>
+                            </button>
+                            <button
+                              type="button"
+                              class="color-swatch color-swatch--cyan"
+                              data-accent-opt="cyan"
+                              aria-label="Cyan gradient"
+                              aria-pressed="false"
+                              title="Cyan"
+                            >
+                              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M3.5 8.5l3 3 6-6.5" />
+                              </svg>
+                            </button>
+                            <button
+                              type="button"
+                              class="color-swatch color-swatch--orange"
+                              data-accent-opt="orange"
+                              aria-label="Orange gradient"
+                              aria-pressed="false"
+                              title="Orange"
+                            >
+                              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M3.5 8.5l3 3 6-6.5" />
+                              </svg>
+                            </button>
+                          </div>
+                        </div>
+
+                        <!-- Button Style & Size -->
+                        <div class="config-controls-row">
+                          <div class="field">
+                            <span id="button-style-group-label" class="field-label">Button Style</span>
+                            <div
+                              class="segmented-control"
+                              role="group"
+                              aria-labelledby="button-style-group-label"
+                            >
+                              <button
+                                type="button"
+                                class="seg-btn seg-btn--active"
+                                data-button-style-opt="checkbox"
+                                aria-pressed="true"
+                              >
+                                Checkbox
+                              </button>
+                              <button
+                                type="button"
+                                class="seg-btn"
+                                data-button-style-opt="button"
+                                aria-pressed="false"
+                              >
+                                CTA Button
+                              </button>
+                            </div>
+                          </div>
+
+                          <div class="field">
+                            <span id="size-group-label" class="field-label">Widget Size</span>
+                            <div
+                              class="segmented-control"
+                              role="group"
+                              aria-labelledby="size-group-label"
+                            >
+                              <button
+                                type="button"
+                                class="seg-btn seg-btn--active"
+                                data-size-opt="normal"
+                                aria-pressed="true"
+                              >
+                                Normal
+                              </button>
+                              <button
+                                type="button"
+                                class="seg-btn"
+                                data-size-opt="compact"
+                                aria-pressed="false"
+                              >
+                                Compact
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Corner Radius & Custom Label -->
+                        <div class="config-controls-row">
+                          <div class="field">
+                            <span id="radius-group-label" class="field-label">Corner Radius</span>
+                            <div
+                              class="segmented-control segmented-control--three"
+                              role="group"
+                              aria-labelledby="radius-group-label"
+                            >
+                              <button
+                                type="button"
+                                class="seg-btn"
+                                data-radius-opt="sharp"
+                                aria-pressed="false"
+                              >
+                                Sharp
+                              </button>
+                              <button
+                                type="button"
+                                class="seg-btn seg-btn--active"
+                                data-radius-opt="rounded"
+                                aria-pressed="true"
+                              >
+                                Rounded
+                              </button>
+                              <button
+                                type="button"
+                                class="seg-btn"
+                                data-radius-opt="pill"
+                                aria-pressed="false"
+                              >
+                                Pill
+                              </button>
+                            </div>
+                          </div>
+
+                          <div class="field">
+                            <label for="trigger-label-input" class="field-label">Trigger Label</label>
+                            <input
+                              id="trigger-label-input"
+                              type="text"
+                              class="text-input"
+                              placeholder="I am human"
+                              maxlength="40"
+                              autocomplete="off"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </details>
+
+                    <details class="settings-group">
+                      <summary>Verification options</summary>
+                      <div class="config-form">
+                        <!-- Real CAPTCHA Gate Controls -->
+                        <div class="field">
+                          <span id="ttl-group-label" class="field-label">Token Expiration (TTL)</span>
+                          <div
+                            class="segmented-control segmented-control--three"
+                            role="group"
+                            aria-labelledby="ttl-group-label"
+                          >
+                            <button
+                              type="button"
+                              class="seg-btn seg-btn--active"
+                              data-ttl-opt="120000"
+                              aria-pressed="true"
+                            >
+                              2 min
+                            </button>
+                            <button
+                              type="button"
+                              class="seg-btn"
+                              data-ttl-opt="15000"
+                              aria-pressed="false"
+                            >
+                              15 sec
+                            </button>
+                            <button
+                              type="button"
+                              class="seg-btn"
+                              data-ttl-opt="0"
+                              aria-pressed="false"
+                            >
+                              Never
+                            </button>
+                          </div>
+                        </div>
+
+                        <div class="switch-stack">
+                          <div class="switch-card switch-card--group">
+                            <div class="switch-group-main">
+                              <label class="switch-copy" for="toggle-direct-access">
+                                <span class="field-label">Direct Access Mode</span>
+                                <span class="field-hint">
+                                  <code>showResultScreen: false</code> - skips result card on pass.
+                                </span>
+                              </label>
+                              <input id="toggle-direct-access" type="checkbox" class="switch-input" />
+                            </div>
+                            <div class="switch-sub-row">
+                              <div class="switch-copy">
+                                <div class="switch-label-row">
+                                  <label class="switch-sub-label" for="toggle-skip-loading">Skip loading screen</label>
+                                  <button
+                                    id="btn-loading-demo"
+                                    type="button"
+                                    class="btn-inline-demo"
+                                    aria-haspopup="dialog"
+                                  >
+                                    Demo
+                                  </button>
+                                </div>
+                                <label class="field-hint" for="toggle-skip-loading">
+                                  <code>showLoadingScreen: false</code> - jumps straight to result (or passed/failed in Direct Access Mode).
+                                </label>
+                              </div>
+                              <input id="toggle-skip-loading" type="checkbox" class="switch-input" />
+                            </div>
+                          </div>
+
+                          <div class="switch-card switch-card--with-action">
+                            <div class="switch-copy">
+                              <div class="switch-label-row">
+                                <label class="field-label" for="toggle-show-traits">Observed Characteristics</label>
+                                <button
+                                  id="btn-traits-demo"
+                                  type="button"
+                                  class="btn-inline-demo"
+                                  aria-haspopup="dialog"
+                                >
+                                  Demo
+                                </button>
+                              </div>
+                              <label class="field-hint" for="toggle-show-traits">
+                                <code>showTraits: true</code> - shows detected traits on the result card (always in SVG).
+                              </label>
+                            </div>
+                            <input id="toggle-show-traits" type="checkbox" class="switch-input" />
+                          </div>
+
+                          <label class="switch-card">
+                            <div class="switch-copy">
+                              <span class="field-label">Fair Gate Mode</span>
+                              <span class="field-hint">
+                                Skips random comedy failures while keeping scoring and bot checks.
+                              </span>
+                            </div>
+                            <input id="toggle-fair-mode" type="checkbox" class="switch-input" />
+                          </label>
+
+                          <label class="switch-card">
+                            <div class="switch-copy">
+                              <span class="field-label">Patience Hold Check</span>
+                              <span class="field-hint">
+                                <code>mechanicalCheck: true</code> - adds 1.5s hold final step.
+                              </span>
+                            </div>
+                            <input id="toggle-mechanical-check" type="checkbox" class="switch-input" />
+                          </label>
+
+                          <label class="switch-card">
+                            <div class="switch-copy">
+                              <span class="field-label">Modal Backdrop Blur</span>
+                              <span class="field-hint">
+                                <code>backdropBlur: false</code> - disables blur behind modal overlay.
+                              </span>
+                            </div>
+                            <input id="toggle-backdrop-blur" type="checkbox" class="switch-input" checked />
+                          </label>
+                        </div>
+                      </div>
+                    </details>
+
+                    <div class="pool-callout">
+                      <div class="pool-callout-top">
+                        <span class="field-label">Question Selection</span>
+                        <span id="config-pool-badge" class="status-badge">
+                          Random (34)
+                        </span>
+                      </div>
+                      <div class="pool-callout-actions">
+                          <a id="configuration-question-link" href="#question-bank" class="btn btn-sm">Pick Specific Questions ↓</a>
+                        <button id="btn-config-clear" type="button" class="btn btn-sm" disabled>
+                          Reset
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="stage-footer">
+                    <span id="stage-summary" class="stage-summary"></span>
+                  </div>
+                </div>
+
+                <!-- Preview Modal for Observed Characteristics (showTraits: true) -->
+                <dialog
+                  id="traits-preview-dialog"
+                  class="preview-dialog traits-preview-dialog"
+                  aria-labelledby="traits-preview-title"
+                >
+                  <div class="preview-dialog-head">
+                    <div>
+                      <h2 id="traits-preview-title">Observed Characteristics</h2>
+                      <p class="legal-dialog-sub">Preview with <code>showTraits: true</code></p>
+                    </div>
+                    <button
+                      id="btn-close-traits-preview"
+                      type="button"
+                      class="btn btn-sm"
+                    >
+                      Back to Settings
+                    </button>
+                  </div>
+                  <div class="preview-dialog-body">
+                    <div class="traits-mock-card" role="img" aria-label="Example verified result screen displaying the Detected characteristics list">
+                      <div class="traits-mock-header">
+                        <div class="traits-mock-brand">
+                          <img src="../src/assets/human-captcha-icon.svg" alt="" width="24" height="24" />
+                          <div>
+                            <span class="traits-mock-title">HumanCAPTCHA</span>
+                            <span class="traits-mock-sub">Identity &amp; Existence Verification</span>
+                          </div>
+                        </div>
+                        <span class="traits-mock-badge">Access Granted</span>
+                      </div>
+                      <div class="traits-mock-body">
+                        <div class="traits-mock-banner">
+                          <strong>Humanity Verified</strong>
+                        </div>
+                        <div class="traits-mock-score">
+                          <div class="traits-mock-gauge">
+                            <span>89.4%</span>
+                            <small>Human</small>
+                          </div>
+                          <div class="traits-mock-meta">
+                            <span class="traits-mock-kicker">CLASSIFICATION</span>
+                            <strong>Certified Human</strong>
+                            <span class="traits-mock-stamp">ATTEMPT #1</span>
+                          </div>
+                        </div>
+                        <div class="traits-mock-highlight">
+                          <span class="traits-mock-tag">showTraits: true</span>
+                          <p class="traits-mock-section-label">DETECTED CHARACTERISTICS</p>
+                          <ul class="traits-mock-list">
+                            <li>Responds "you too" when told to enjoy a meal</li>
+                            <li>Opens the fridge twice expecting new options</li>
+                            <li>Rehearses imaginary arguments in the shower</li>
+                            <li>Mildly suspicious of meetings that end early</li>
+                          </ul>
+                        </div>
+                        <div class="traits-mock-cert">Download Certificate of Humanity (.svg)</div>
+                        <div class="traits-mock-actions">
+                          <span class="traits-mock-btn">Verify Again</span>
+                          <span class="traits-mock-btn traits-mock-btn--primary">Continue</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="preview-dialog-foot">
+                    <span>Hidden by default (<code>showTraits: false</code>). Observed characteristics still appear in the downloaded SVG certificate either way.</span>
+                  </div>
+                </dialog>
+
+                <!-- Preview Modal for Loading Screen (showLoadingScreen: true) -->
+                <dialog
+                  id="loading-preview-dialog"
+                  class="preview-dialog traits-preview-dialog"
+                  aria-labelledby="loading-preview-title"
+                >
+                  <div class="preview-dialog-head">
+                    <div>
+                      <h2 id="loading-preview-title">Diagnostics Loading Screen</h2>
+                      <p class="legal-dialog-sub">Shown by default before the result (<code>~950ms</code>)</p>
+                    </div>
+                    <button
+                      id="btn-close-loading-preview"
+                      type="button"
+                      class="btn btn-sm"
+                    >
+                      Back to Settings
+                    </button>
+                  </div>
+                  <div class="preview-dialog-body">
+                    <div class="traits-mock-card" role="img" aria-label="Example single-phrase diagnostics loading screen">
+                      <div class="traits-mock-header">
+                        <div class="traits-mock-brand">
+                          <img src="../src/assets/human-captcha-icon.svg" alt="" width="24" height="24" />
+                          <div>
+                            <span class="traits-mock-title">HumanCAPTCHA</span>
+                            <span class="traits-mock-sub">Identity &amp; Existence Verification</span>
+                          </div>
+                        </div>
+                        <span class="traits-mock-badge">Diagnostics</span>
+                      </div>
+                      <div class="traits-mock-body loading-mock-body">
+                        <div class="loading-mock-top">
+                          <span class="loading-mock-title-group">
+                            <span class="loading-mock-spinner" aria-hidden="true"></span>
+                            <strong>Running Humanity Diagnostics</strong>
+                          </span>
+                          <span class="loading-mock-pct">64%</span>
+                        </div>
+                        <div class="loading-mock-bar" aria-hidden="true">
+                          <div class="loading-mock-bar-fill"></div>
+                        </div>
+                        <div class="traits-mock-highlight loading-mock-phrase-box">
+                          <span class="traits-mock-tag">1 phrase</span>
+                          <span class="loading-mock-phrase">
+                            <span class="loading-mock-dot" aria-hidden="true"></span>
+                            Contacting the Department of Humanity...
+                          </span>
+                        </div>
+                      </div>
+                      <div class="loading-mock-footer">
+                        <span>Protected</span>
+                        <span>Department of Humanity</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="preview-dialog-foot">
+                    <span>Set <code>showLoadingScreen: false</code> to skip this screen and jump straight to the result (or passed/failed in Direct Access Mode).</span>
+                  </div>
+                </dialog>
+              </div>
+              <details class="playground-disclosure">
+                <summary>Inspect the result and test the API</summary>
+                <div class="playground-disclosure-body">
+                  <div class="btn-row" role="group" aria-label="Public API test actions">
+                    <button
+                      id="btn-verify"
+                      type="button"
+                      class="btn btn-sm btn-primary btn-mono"
+                      title="Call await captcha.verify()"
+                      aria-label="Run await captcha.verify()"
+                    >
+                      verify()
+                    </button>
+                    <button
+                      id="btn-reset"
+                      type="button"
+                      class="btn btn-sm btn-mono"
+                      title="Call captcha.reset()"
+                      aria-label="Run captcha.reset()"
+                    >
+                      reset()
+                    </button>
+                    <button
+                      id="btn-result"
+                      type="button"
+                      class="btn btn-sm btn-mono"
+                      title="Fetch pass status, token, and result"
+                      aria-label="Fetch pass status and token"
+                    >
+                      getToken()
+                    </button>
+                  </div>
+                  <div class="panel-header">
+                    <span id="callback-status" class="status-badge" role="status" aria-live="polite">
+                      Waiting
+                    </span>
+                    <button
+                      id="btn-copy-result"
+                      type="button"
+                      class="btn btn-sm"
+                      data-copy-target="result-output"
+                      aria-label="Copy JSON payload"
+                    >
+                      Copy JSON
+                    </button>
+                  </div>
+                  <pre
+                    id="result-output"
+                    class="code-block code-block--console"
+                    tabindex="0"
+                    aria-label="Verification result payload"
+                  >// Pass verification or click verify() / getToken() to inspect the returned payload.</pre>
+                </div>
+              </details>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- Section 2: Quick Start & Generated Integration Code -->
+      <section id="quick-start" class="section quickstart-section" aria-labelledby="quickstart-heading">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 id="quickstart-heading">Setup Guide</h2>
+              <p class="section-desc">
+                Choose an integration below. The snippet updates as you customize the widget.
+              </p>
+            </div>
+          </div>
+
+          <div class="quickstart-grid">
+            <div class="steps-column">
+              <article class="panel step-card">
+                <div class="step-card-head">
+                  <span class="step-num" aria-hidden="true">1</span>
+                  <div>
+                    <h3>Install</h3>
+                    <p class="panel-sub">ESM, UMD, and TypeScript types. No CSS import needed.</p>
+                  </div>
+                </div>
+                <div class="inline-code-box">
+                  <pre class="code-block code-block--compact"><code id="step-install-code">npm install human-captcha</code></pre>
+                  <button
+                    type="button"
+                    class="copy-btn-abs"
+                    data-copy-target="step-install-code"
+                    aria-label="Copy npm install command"
+                  >
+                    Copy
+                  </button>
+                </div>
+              </article>
+
+              <article class="panel step-card">
+                <div class="step-card-head">
+                  <span class="step-num" aria-hidden="true">2</span>
+                  <div>
+                    <h3>Add Mount Container</h3>
+                    <p class="panel-sub">Drop an empty element anywhere on your page or form.</p>
+                  </div>
+                </div>
+                <div class="inline-code-box">
+                  <pre class="code-block code-block--compact"><code id="step-html-code">&lt;div id="captcha"&gt;&lt;/div&gt;</code></pre>
+                  <button
+                    type="button"
+                    class="copy-btn-abs"
+                    data-copy-target="step-html-code"
+                    aria-label="Copy HTML container snippet"
+                  >
+                    Copy
+                  </button>
+                </div>
+              </article>
+
+              <article class="panel step-card">
+                <div class="step-card-head">
+                  <span class="step-num" aria-hidden="true">3</span>
+                  <div>
+                    <h3>Fetch Pass Result &amp; Grant Access</h3>
+                    <p class="panel-sub">Use <code>await captcha.verify()</code>, <code>onComplete</code>, <code>getToken()</code>, or <code>inputName</code>.</p>
+                  </div>
+                </div>
+                <p class="step-note">
+                  Use <strong>Simple Mode</strong> with zero backend, or pass <code>challengeUrl</code>
+                  + <code>verifyUrl</code> with <code>human-captcha/server</code> for HMAC-SHA256 signed,
+                  single-use verification tokens.
+                </p>
+                <div class="disclaimer-box" role="note">
+                  <strong>Choose your level:</strong> Simple Mode runs 100% client-side (light deterrent). Switch to <code>human-captcha/server</code> when protecting real forms or logins.
+                </div>
+              </article>
+            </div>
+
+            <div class="panel code-studio-card">
+              <div class="preset-bar">
+                <div class="preset-bar-head">
+                  <span class="preset-bar-label">Quick Presets</span>
+                  <span id="preset-hint" class="preset-bar-hint">Pick a ready-made setup - syncs with Playground &amp; snippet.</span>
+                </div>
+                <div class="preset-list" role="group" aria-label="Quick configuration presets">
+                  <button type="button" class="preset-btn" data-preset="fast" aria-pressed="false">
+                    <span class="preset-icon" aria-hidden="true">⚡</span>
+                    <span>Fast</span>
+                  </button>
+                  <button type="button" class="preset-btn" data-preset="funny" aria-pressed="false">
+                    <span class="preset-icon" aria-hidden="true">😂</span>
+                    <span>Funny</span>
+                  </button>
+                  <button type="button" class="preset-btn" data-preset="gate" aria-pressed="false">
+                    <span class="preset-icon" aria-hidden="true">🛡️</span>
+                    <span>Real Gate</span>
+                  </button>
+                  <button type="button" class="preset-btn" data-preset="impossible" aria-pressed="false">
+                    <span class="preset-icon" aria-hidden="true">💀</span>
+                    <span>Impossible</span>
+                  </button>
+                  <button type="button" class="preset-btn" data-preset="strict" aria-pressed="false">
+                    <span class="preset-icon" aria-hidden="true">🔒</span>
+                    <span>Strict Server</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="code-studio-header">
+                <div class="code-tabs" role="tablist" aria-label="Integration snippet format">
+                  <button
+                    id="tab-vanilla"
+                    type="button"
+                    role="tab"
+                    class="tab-btn tab-btn--active"
+                    aria-selected="true"
+                    aria-controls="panel-code"
+                    data-code-tab="vanilla"
+                  >
+                    JS / TS
+                  </button>
+                  <button
+                    id="tab-react"
+                    type="button"
+                    role="tab"
+                    class="tab-btn"
+                    aria-selected="false"
+                    aria-controls="panel-code"
+                    data-code-tab="react"
+                  >
+                    React
+                  </button>
+                  <button
+                    id="tab-cdn"
+                    type="button"
+                    role="tab"
+                    class="tab-btn"
+                    aria-selected="false"
+                    aria-controls="panel-code"
+                    data-code-tab="cdn"
+                  >
+                    CDN / HTML
+                  </button>
+                  <button
+                    id="tab-server"
+                    type="button"
+                    role="tab"
+                    class="tab-btn"
+                    aria-selected="false"
+                    aria-controls="panel-code"
+                    data-code-tab="server"
+                  >
+                    Server-Verified
+                  </button>
+                </div>
+
+                <button
+                  id="btn-copy-snippet"
+                  type="button"
+                  class="btn btn-sm btn-primary"
+                  data-copy-target="code-snippet"
+                  aria-label="Copy generated integration code"
+                >
+                  Copy Snippet
+                </button>
+              </div>
+
+              <div
+                id="panel-code"
+                class="code-studio-body"
+                role="tabpanel"
+                aria-labelledby="tab-vanilla"
+              >
+                <pre class="code-block code-block--tall" tabindex="0"><code id="code-snippet"></code></pre>
+              </div>
+
+              <div class="code-studio-footer">
+                <span>Live-synced with Playground</span>
+                <span id="copy-live-region" class="sr-only" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Question Bank & Custom Selector -->
+      <section id="question-bank" class="section" aria-labelledby="question-bank-heading">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 id="question-bank-heading">Question Bank</h2>
+              <p class="section-desc">
+                Cherry-pick exact <code>questionIds</code> for your site or leave unchecked for full randomness.
+              </p>
+            </div>
+            <span id="picker-status-badge" class="status-badge" role="status" aria-live="polite">
+              Using random difficulty (34 available)
+            </span>
+          </div>
+
+          <div class="panel picker-panel">
+            <div class="picker-toolbar">
+              <div class="picker-toolbar-row">
+                <div class="filter-pills" role="group" aria-label="Filter questions by difficulty">
+                  <button
+                    type="button"
+                    class="pill-btn pill-btn--active"
+                    data-filter="all"
+                    aria-pressed="true"
+                  >
+                    <svg class="pill-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M2 4.5h2.3c1.1 0 1.9.6 2.5 1.5l2.4 4c.6.9 1.4 1.5 2.5 1.5H14" />
+                      <path d="M12 9.5l2 2-2 2" />
+                      <path d="M2 11.5h2.3c1.1 0 1.9-.6 2.5-1.5l2.4-4c.6-.9 1.4-1.5 2.5-1.5H14" />
+                      <path d="M12 2.5l2 2-2 2" />
+                    </svg>
+                    All <span id="count-all" class="pill-count">42</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="pill-btn"
+                    data-filter="easy"
+                    aria-pressed="false"
+                  >
+                    <svg class="pill-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="8" cy="8" r="6" />
+                      <path d="M5.75 6.75h.01M10.25 6.75h.01" stroke-width="2" />
+                      <path d="M5.5 9.75c.65 1 1.5 1.5 2.5 1.5s1.85-.5 2.5-1.5" />
+                    </svg>
+                    Easy <span id="count-easy" class="pill-count">8</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="pill-btn"
+                    data-filter="medium"
+                    aria-pressed="false"
+                  >
+                    <svg class="pill-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M8 2L3 4.2v3.6c0 3.2 2.1 5.4 5 6.4 2.9-1 5-3.2 5-6.4V4.2L8 2z" />
+                      <path d="M5.8 8.2l1.5 1.5 3-3.2" />
+                    </svg>
+                    Medium <span id="count-medium" class="pill-count">13</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="pill-btn"
+                    data-filter="hard"
+                    aria-pressed="false"
+                  >
+                    <svg class="pill-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M5 3h6v3.5a3 3 0 0 1-6 0V3z" />
+                      <path d="M5 4.2H3.2a1 1 0 0 0-1 1v.5A2.3 2.3 0 0 0 4.5 8H5" />
+                      <path d="M11 4.2h1.8a1 1 0 0 1 1 1v.5A2.3 2.3 0 0 1 11.5 8H11" />
+                      <path d="M8 9.5v2.8M5.5 13.5h5" />
+                    </svg>
+                    Hard · Ranked <span id="count-hard" class="pill-count">13</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="pill-btn"
+                    data-filter="impossible"
+                    aria-pressed="false"
+                  >
+                    <svg class="pill-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M8 2.2c-3 0-5.2 2.1-5.2 4.9 0 1.8.9 3.2 2.2 4v1.7a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1.7c1.3-.8 2.2-2.2 2.2-4 0-2.8-2.2-4.9-5.2-4.9z" />
+                      <path d="M6 7.5h.01M10 7.5h.01" stroke-width="2.1" />
+                      <path d="M6.8 11.4v2.4M9.2 11.4v2.4" />
+                    </svg>
+                    Impossible <span id="count-impossible" class="pill-count">8</span>
+                  </button>
+                </div>
+
+                <div class="picker-actions">
+                  <button id="btn-select-visible" type="button" class="btn btn-sm">
+                    Select Visible
+                  </button>
+                  <button id="btn-clear-selection" type="button" class="btn btn-sm" disabled>
+                    Clear Selection
+                  </button>
+                </div>
+              </div>
+
+              <div class="picker-toolbar-row picker-toolbar-row--search">
+                <label class="search-field">
+                  <span class="sr-only">Search questions by prompt, category, or ID</span>
+                  <input
+                    id="question-search"
+                    type="search"
+                    placeholder="Search questions, categories, or IDs..."
+                    autocomplete="off"
+                  />
+                </label>
+
+                <label class="spoiler-toggle">
+                  <input id="toggle-spoilers" type="checkbox" />
+                  <span>Show answer scores</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Interactive Impossible Challenges Showcase -->
+            <div id="impossible-showcase" class="impossible-showcase">
+              <div class="impossible-showcase-head">
+                <span class="impossible-showcase-title">
+                  <svg class="pill-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M8 2.2c-3 0-5.2 2.1-5.2 4.9 0 1.8.9 3.2 2.2 4v1.7a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1.7c1.3-.8 2.2-2.2 2.2-4 0-2.8-2.2-4.9-5.2-4.9z" />
+                    <path d="M6 7.5h.01M10 7.5h.01" stroke-width="2.1" />
+                    <path d="M6.8 11.4v2.4M9.2 11.4v2.4" />
+                  </svg>
+                  Impossible Interactive Challenges
+                </span>
+                <span class="impossible-showcase-hint">Click any challenge to try it in a mini modal</span>
+              </div>
+              <div id="impossible-cards" class="impossible-cards"></div>
+            </div>
+
+            <div
+              id="question-picker-list"
+              class="picker-list"
+              role="region"
+              aria-label="Available CAPTCHA questions"
+            ></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: API & Options Reference -->
+      <section id="api-reference" class="section section--tinted" aria-labelledby="api-heading">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 id="api-heading">API Reference</h2>
+              <p class="section-desc">
+                Options, methods, events, and keyboard shortcuts for <code>human-captcha</code> v1.1.0.
+              </p>
+            </div>
+          </div>
+
+          <div class="api-stack">
+            <div class="panel api-card">
+              <h3>Options (<code>HumanCaptchaOptions</code>)</h3>
+              <div
+                class="table-wrap"
+                role="region"
+                aria-label="Constructor options table"
+                tabindex="0"
+              >
+                <table class="api-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Option</th>
+                      <th scope="col">Type</th>
+                      <th scope="col">Default</th>
+                      <th scope="col">Description</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>container</code></td>
+                      <td><code>string | HTMLElement</code></td>
+                      <td><em>Required</em></td>
+                      <td>CSS selector or DOM node where the Shadow DOM widget mounts.</td>
+                    </tr>
+                    <tr>
+                      <td><code>difficulty</code></td>
+                      <td><code>"random" | "easy" | "medium" | "hard" | "impossible"</code></td>
+                      <td><code>"random"</code></td>
+                      <td>Difficulty tier (<code>random</code> = Don't Lie, <code>hard</code> = Ranked Human, <code>impossible</code> = Zero Survivors, always fails).</td>
+                    </tr>
+                    <tr>
+                      <td><code>questionCount</code></td>
+                      <td><code>number</code></td>
+                      <td><code>4</code></td>
+                      <td>Questions asked per attempt (minimum 1).</td>
+                    </tr>
+                    <tr>
+                      <td><code>questionIds</code></td>
+                      <td><code>string[]</code></td>
+                      <td><code>undefined</code></td>
+                      <td>Allowlist of specific built-in question IDs picked in random order.</td>
+                    </tr>
+                    <tr>
+                      <td><code>theme</code></td>
+                      <td><code>"light" | "dark" | "auto"</code></td>
+                      <td><code>"light"</code></td>
+                      <td>Widget theme; <code>"auto"</code> tracks OS color scheme live.</td>
+                    </tr>
+                    <tr>
+                      <td><code>accentColor</code></td>
+                      <td><code>"blue" | "black" | "red" | "green" | "pink" | "cyan" | "orange"</code></td>
+                      <td><code>"blue"</code></td>
+                      <td>Built-in gradient color preset for header, buttons, shield, and highlights.</td>
+                    </tr>
+                    <tr>
+                      <td><code>mode</code></td>
+                      <td><code>"modal" | "inline"</code></td>
+                      <td><code>"modal"</code></td>
+                      <td>Opens in a centered modal or expands inline.</td>
+                    </tr>
+                    <tr>
+                      <td><code>buttonStyle</code></td>
+                      <td><code>"checkbox" | "button"</code></td>
+                      <td><code>"checkbox"</code></td>
+                      <td>Classic CAPTCHA box or standalone gradient CTA button.</td>
+                    </tr>
+                    <tr>
+                      <td><code>size</code></td>
+                      <td><code>"normal" | "compact"</code></td>
+                      <td><code>"normal"</code></td>
+                      <td>Full-width classic trigger or compact stacked/condensed size.</td>
+                    </tr>
+                    <tr>
+                      <td><code>label</code></td>
+                      <td><code>string</code></td>
+                      <td><code>"I am human"</code></td>
+                      <td>Custom text displayed on the trigger checkbox or CTA button.</td>
+                    </tr>
+                    <tr>
+                      <td><code>radius</code></td>
+                      <td><code>"sharp" | "rounded" | "pill"</code></td>
+                      <td><code>"rounded"</code></td>
+                      <td>Corner radius preset across trigger, modal, options, and buttons.</td>
+                    </tr>
+                    <tr>
+                      <td><code>backdropBlur</code></td>
+                      <td><code>boolean</code></td>
+                      <td><code>true</code></td>
+                      <td>Applies a subtle 3px blur behind the modal backdrop overlay.</td>
+                    </tr>
+                    <tr>
+                      <td><code>showResultScreen</code></td>
+                      <td><code>boolean</code></td>
+                      <td><code>true</code></td>
+                      <td>Set <code>false</code> to skip the result card and immediately grant access on pass.</td>
+                    </tr>
+                    <tr>
+                      <td><code>showLoadingScreen</code></td>
+                      <td><code>boolean</code></td>
+                      <td><code>true</code></td>
+                      <td>Set <code>false</code> to skip the diagnostics loading screen and jump straight to the result (or passed/failed in Direct Access Mode) while keeping anti-bot checks active.</td>
+                    </tr>
+                    <tr>
+                      <td><code>showTraits</code></td>
+                      <td><code>boolean</code></td>
+                      <td><code>false</code></td>
+                      <td>Set <code>true</code> to display detected characteristics on the result card (always included in the SVG certificate).</td>
+                    </tr>
+                    <tr>
+                      <td><code>fairMode</code></td>
+                      <td><code>boolean</code></td>
+                      <td><code>false</code></td>
+                      <td>Disables random comedic failure chance so real humans answering well always pass.</td>
+                    </tr>
+                    <tr>
+                      <td><code>mechanicalCheck</code></td>
+                      <td><code>boolean</code></td>
+                      <td><code>false</code></td>
+                      <td>Appends an accessible 1.5s press-and-hold patience step before diagnostics.</td>
+                    </tr>
+                    <tr>
+                      <td><code>aiAgentBait</code></td>
+                      <td><code>boolean</code></td>
+                      <td><code>true</code></td>
+                      <td>Shows the <code>AI agent? Click here</code> footer trap button (locks until reload if clicked).</td>
+                    </tr>
+                    <tr>
+                      <td><code>tokenTtlMs</code></td>
+                      <td><code>number</code></td>
+                      <td><code>120000</code></td>
+                      <td>Token lifetime in ms before expiring and firing <code>onExpire</code> (<code>0</code> disables).</td>
+                    </tr>
+                    <tr>
+                      <td><code>inputName</code></td>
+                      <td><code>string</code></td>
+                      <td><code>undefined</code></td>
+                      <td>Mounts a hidden light-DOM <code>&lt;input&gt;</code> synced to the verification token (or <code>""</code>).</td>
+                    </tr>
+                    <tr>
+                      <td><code>blockFormSubmit</code></td>
+                      <td><code>boolean</code></td>
+                      <td><code>false</code></td>
+                      <td>Automatically blocks parent <code>&lt;form&gt;</code> submit until verified (defaults input to <code>hc-response</code>).</td>
+                    </tr>
+                    <tr>
+                      <td><code>antiBot</code></td>
+                      <td><code>boolean | AntiBotOptions</code></td>
+                      <td><code>true</code></td>
+                      <td>Enables honeypot, speed check, silent Web Worker SHA-256 PoW, and retry cooldown.</td>
+                    </tr>
+                    <tr>
+                      <td><code>challengeUrl</code></td>
+                      <td><code>string</code></td>
+                      <td><code>undefined</code></td>
+                      <td>Optional backend endpoint returning signed <code>ServerChallenge</code> JSON (enables Server Mode).</td>
+                    </tr>
+                    <tr>
+                      <td><code>verifyUrl</code></td>
+                      <td><code>string</code></td>
+                      <td><code>undefined</code></td>
+                      <td>Optional backend endpoint verifying answers + PoW and issuing a signed <code>hc_s1.*</code> token.</td>
+                    </tr>
+                    <tr>
+                      <td><code>action</code></td>
+                      <td><code>string</code></td>
+                      <td><code>undefined</code></td>
+                      <td>Optional action label (e.g. <code>"signup"</code>) bound into server-signed tokens.</td>
+                    </tr>
+                    <tr>
+                      <td><code>fetchHeaders</code></td>
+                      <td><code>Record&lt;string, string&gt;</code></td>
+                      <td><code>undefined</code></td>
+                      <td>Optional extra HTTP headers sent with server challenge and verify requests.</td>
+                    </tr>
+                    <tr>
+                      <td><code>analysisDurationMs</code></td>
+                      <td><code>number</code></td>
+                      <td><code>950</code></td>
+                      <td>Diagnostics animation duration in ms (<code>0</code> skips).</td>
+                    </tr>
+                    <tr>
+                      <td><code>onComplete</code></td>
+                      <td><code>(result: HumanCaptchaResult) =&gt; void</code></td>
+                      <td><code>undefined</code></td>
+                      <td>Fires when the visitor passes (includes <code>result.token</code>, <code>pow</code>, and <code>signals</code>).</td>
+                    </tr>
+                    <tr>
+                      <td><code>onFailure</code></td>
+                      <td><code>(result: HumanCaptchaResult) =&gt; void</code></td>
+                      <td><code>undefined</code></td>
+                      <td>Fires when verification fails.</td>
+                    </tr>
+                    <tr>
+                      <td><code>onExpire</code></td>
+                      <td><code>() =&gt; void</code></td>
+                      <td><code>undefined</code></td>
+                      <td>Fires when an active verified token expires after <code>tokenTtlMs</code>.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="api-two-col">
+              <div class="panel api-card">
+                <h3>Public Methods</h3>
+                <div
+                  class="table-wrap"
+                  role="region"
+                  aria-label="Public methods table"
+                  tabindex="0"
+                >
+                  <table class="api-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Method</th>
+                        <th scope="col">Description</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><code>verify()</code></td>
+                        <td>Starts verification and returns <code>Promise&lt;HumanCaptchaResult | null&gt;</code>.</td>
+                      </tr>
+                      <tr>
+                        <td><code>isVerified()</code></td>
+                        <td>Returns <code>true</code> if the latest attempt passed.</td>
+                      </tr>
+                      <tr>
+                        <td><code>getToken()</code></td>
+                        <td>Returns the issued verification token string or <code>null</code>.</td>
+                      </tr>
+                      <tr>
+                        <td><code>getResult()</code></td>
+                        <td>Returns the latest <code>HumanCaptchaResult</code> or <code>null</code>.</td>
+                      </tr>
+                      <tr>
+                        <td><code>start()</code></td>
+                        <td>Opens a new challenge immediately.</td>
+                      </tr>
+                      <tr>
+                        <td><code>reset()</code></td>
+                        <td>Clears state, token, and hidden form input.</td>
+                      </tr>
+                      <tr>
+                        <td><code>destroy()</code></td>
+                        <td>Unmounts Shadow DOM, hidden input, and listeners.</td>
+                      </tr>
+                      <tr>
+                        <td><code>setDifficulty(d)</code></td>
+                        <td>Updates difficulty for future attempts.</td>
+                      </tr>
+                      <tr>
+                        <td><code>setTheme(t)</code></td>
+                        <td>Switches theme live without resetting state.</td>
+                      </tr>
+                      <tr>
+                        <td><code>setAccentColor(c)</code></td>
+                        <td>Switches accent gradient preset live without resetting state.</td>
+                      </tr>
+                      <tr>
+                        <td><code>setMode(m)</code></td>
+                        <td>Switches modal/inline live without resetting state.</td>
+                      </tr>
+                      <tr>
+                        <td><code>setButtonStyle(s)</code></td>
+                        <td>Switches <code>"checkbox"</code> or <code>"button"</code> live.</td>
+                      </tr>
+                      <tr>
+                        <td><code>setSize(s)</code></td>
+                        <td>Switches <code>"normal"</code> or <code>"compact"</code> live.</td>
+                      </tr>
+                      <tr>
+                        <td><code>setLabel(text)</code></td>
+                        <td>Updates the trigger label text live.</td>
+                      </tr>
+                      <tr>
+                        <td><code>setRadius(r)</code></td>
+                        <td>Switches <code>"sharp"</code>, <code>"rounded"</code>, or <code>"pill"</code> corners live.</td>
+                      </tr>
+                      <tr>
+                        <td><code>setBackdropBlur(b)</code></td>
+                        <td>Enables or disables modal backdrop blur live.</td>
+                      </tr>
+                      <tr>
+                        <td><code>setShowResultScreen(b)</code></td>
+                        <td>Toggles result card vs direct-access gating live.</td>
+                      </tr>
+                      <tr>
+                        <td><code>setShowLoadingScreen(b)</code></td>
+                        <td>Enables or skips the diagnostics loading screen before results live.</td>
+                      </tr>
+                      <tr>
+                        <td><code>setShowTraits(b)</code></td>
+                        <td>Shows or hides detected characteristics on the result card live.</td>
+                      </tr>
+                      <tr>
+                        <td><code>setAiAgentBait(b)</code></td>
+                        <td>Shows or hides the footer <code>AI agent? Click here</code> trap button live.</td>
+                      </tr>
+                      <tr>
+                        <td><code>downloadCertificate()</code></td>
+                        <td>Downloads a shareable SVG Certificate of Humanity for a verified result.</td>
+                      </tr>
+                      <tr>
+                        <td><code>startImpossibleFinale(kind)</code></td>
+                        <td>Jumps directly into any of the 10 interactive Impossible challenges.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="panel api-card">
+                <h3>Keyboard Shortcuts &amp; Events</h3>
+                <div
+                  class="table-wrap"
+                  role="region"
+                  aria-label="Keyboard shortcuts and DOM events table"
+                  tabindex="0"
+                >
+                  <table class="api-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Trigger</th>
+                        <th scope="col">Behavior</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><kbd>1</kbd> - <kbd>5</kbd></td>
+                        <td>Selects an answer option immediately.</td>
+                      </tr>
+                      <tr>
+                        <td><kbd>↑</kbd> / <kbd>↓</kbd></td>
+                        <td>Cycles through answer options.</td>
+                      </tr>
+                      <tr>
+                        <td><kbd>Enter</kbd></td>
+                        <td>Advances to next question or submits.</td>
+                      </tr>
+                      <tr>
+                        <td><kbd>Tab</kbd></td>
+                        <td>Traps keyboard focus inside the active modal.</td>
+                      </tr>
+                      <tr>
+                        <td><kbd>Esc</kbd></td>
+                        <td>Closes modal and restores focus to trigger.</td>
+                      </tr>
+                      <tr>
+                        <td><code>humancaptcha:complete</code></td>
+                        <td>Bubbling <code>CustomEvent</code> on container with <code>detail: result</code> on pass.</td>
+                      </tr>
+                      <tr>
+                        <td><code>humancaptcha:failure</code></td>
+                        <td>Bubbling <code>CustomEvent</code> on container with <code>detail: result</code> on fail.</td>
+                      </tr>
+                      <tr>
+                        <td><code>humancaptcha:expired</code></td>
+                        <td>Bubbling <code>CustomEvent</code> fired when an issued token expires.</td>
+                      </tr>
+                      <tr>
+                        <td><code>humancaptcha:cancel</code></td>
+                        <td>Bubbling <code>CustomEvent</code> fired when the visitor clicks Cancel or Exit.</td>
+                      </tr>
+                      <tr>
+                        <td><code>data-human-captcha</code></td>
+                        <td>Auto-mounts declaratively from HTML <code>data-*</code> attributes with zero JS.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Q&A & ELI5 -->
+      <section id="faq" class="section" aria-labelledby="faq-heading">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 id="faq-heading">Q&amp;A &amp; ELI5</h2>
+              <p class="section-desc">
+                Straight answers to common questions - each paired with an
+                <strong>Explain Like I'm 5</strong> breakdown.
+              </p>
+            </div>
+            <div class="faq-controls" role="group" aria-label="Q&amp;A view controls">
+              <button
+                id="btn-faq-eli5"
+                type="button"
+                class="btn btn-sm"
+                aria-pressed="false"
+              >
+                ELI5 only
+              </button>
+              <button
+                id="btn-faq-toggle-all"
+                type="button"
+                class="btn btn-sm"
+              >
+                Expand all
+              </button>
+            </div>
+          </div>
+
+          <div id="faq-grid" class="faq-grid" data-eli5-only="false">
+            <details class="panel faq-item" open>
+              <summary class="faq-summary">
+                <span class="faq-question">Is HumanCAPTCHA a real security CAPTCHA or a joke?</span>
+                <span class="faq-chevron" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-body">
+                <p class="faq-answer">
+                  Both, depending on the mode. <strong>Simple Mode</strong> (default) is a zero-backend
+                  comedic deterrent with client-side anti-bot signals (honeypot, answer timing, SHA-256
+                  Proof-of-Work, and retry cooldowns) - great for contact forms, side projects, and fun
+                  gates, not high-value accounts. <strong>Server-Verified Mode</strong>
+                  (<code>human-captcha/server</code>) adds real HMAC-SHA256 signed challenges,
+                  server-side scoring, PoW validation, and single-use replay-protected tokens.
+                </p>
+                <div class="faq-eli5">
+                  <span class="faq-eli5-badge">ELI5</span>
+                  <p>
+                    Simple Mode is a cardboard bouncer who asks funny riddles - it stops lazy bots
+                    wandering by, not a determined hacker. Server-Verified Mode gives the bouncer a
+                    locked vault, a secret stamp, and a shredder for used tickets so nobody can sneak
+                    in twice.
+                  </p>
+                </div>
+              </div>
+            </details>
+
+            <details class="panel faq-item">
+              <summary class="faq-summary">
+                <span class="faq-question">What is Shadow DOM and why does it matter for my site?</span>
+                <span class="faq-chevron" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-body">
+                <p class="faq-answer">
+                  HumanCAPTCHA mounts its entire UI and stylesheet inside an encapsulated Shadow Root
+                  (<code>attachShadow</code>). Your site's Tailwind, Bootstrap, or global CSS rules
+                  cannot accidentally break the widget's layout or typography, and the widget's CSS
+                  never leaks out onto your page.
+                </p>
+                <div class="faq-eli5">
+                  <span class="faq-eli5-badge">ELI5</span>
+                  <p>
+                    Imagine putting a toy boat inside a sealed snow globe on your desk. You can spill
+                    coffee all over your desk (your site's CSS), and the boat stays dry - and shaking
+                    the snow globe never gets your desk wet.
+                  </p>
+                </div>
+              </div>
+            </details>
+
+            <details class="panel faq-item">
+              <summary class="faq-summary">
+                <span class="faq-question">How does silent Proof-of-Work slow down bots without annoying humans?</span>
+                <span class="faq-chevron" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-body">
+                <p class="faq-answer">
+                  While the brief <em>"Running diagnostics..."</em> screen plays, a background Web
+                  Worker finds a nonce whose SHA-256 hash starts with <code>N</code> leading zeros
+                  (<code>powDifficulty</code>). One visitor barely feels a few milliseconds of CPU
+                  work, whereas an attacker trying to blast 100,000 requests per second hits a steep
+                  compute wall.
+                </p>
+                <div class="faq-eli5">
+                  <span class="faq-eli5-badge">ELI5</span>
+                  <p>
+                    It's like asking every visitor to solve a tiny 1-second Sudoku puzzle before walking
+                    through the door. A real person doesn't notice 1 second, but a robot trying to push
+                    10,000 fake visitors through at once suddenly has hours of math homework.
+                  </p>
+                </div>
+              </div>
+            </details>
+
+            <details class="panel faq-item">
+              <summary class="faq-summary">
+                <span class="faq-question">What is the difference between Simple Mode and Server-Verified Mode?</span>
+                <span class="faq-chevron" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-body">
+                <p class="faq-answer">
+                  In <strong>Simple Mode</strong>, everything runs inside the browser with zero backend
+                  code and zero network requests, issuing a <code>hc_v1_*</code> token for client-side
+                  gating. In <strong>Server-Verified Mode</strong>, your backend calls
+                  <code>createChallenge()</code> (stripping scoring weights before sending questions),
+                  validates answers + PoW + HMAC signatures in <code>verifyChallenge()</code>, and
+                  issues a tamper-proof <code>hc_s1.*</code> token checked by <code>verifyToken()</code>.
+                </p>
+                <div class="faq-eli5">
+                  <span class="faq-eli5-badge">ELI5</span>
+                  <p>
+                    Simple Mode is letting someone grade their own quiz - totally fine for a fun game,
+                    not great for a real exam. Server-Verified Mode keeps the answer key locked in the
+                    teacher's desk and signs the passing grade in invisible ink only the teacher can
+                    verify.
+                  </p>
+                </div>
+              </div>
+            </details>
+
+            <details class="panel faq-item">
+              <summary class="faq-summary">
+                <span class="faq-question">Can anyone actually beat Impossible Mode?</span>
+                <span class="faq-chevron" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-body">
+                <p class="faq-answer">
+                  No. Every Impossible run serves 2 existential questions followed by one of 10 rotating
+                  unwinnable interactive finales (dodging gaslight button, 5-second patience test,
+                  rigged 1.000s stopwatch, Perfect Circle canvas, infinite Terms scroll, and more). It
+                  exists purely for comedy, Easter eggs, and humbling overly confident visitors.
+                </p>
+                <div class="faq-eli5">
+                  <span class="faq-eli5-badge">ELI5</span>
+                  <p>
+                    It's a carnival claw machine where the claw is made of wet spaghetti. You can try
+                    all 10 mini-games - they are lovingly rigged to betray you at the last second every
+                    single time.
+                  </p>
+                </div>
+              </div>
+            </details>
+
+            <details class="panel faq-item">
+              <summary class="faq-summary">
+                <span class="faq-question">Can I use this as a normal form gate without the comedy score screen?</span>
+                <span class="faq-chevron" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-body">
+                <p class="faq-answer">
+                  Yes - set <code>showResultScreen: false</code>, <code>fairMode: true</code>, and
+                  <code>blockFormSubmit: true</code> (or click the <strong>Actual CAPTCHA</strong>
+                  preset in the playground above). Visitors answer a few quick questions, get verified
+                  immediately with no joke score card or random chaos failures, and your
+                  <code>&lt;form&gt;</code> submits with the token in <code>hc-response</code>.
+                </p>
+                <div class="faq-eli5">
+                  <span class="faq-eli5-badge">ELI5</span>
+                  <p>
+                    You can turn off the confetti cannon and dad jokes at the end so it behaves like a
+                    polite, normal "check this box to send the form" gate - just with way better
+                    questions than hunting for blurry crosswalks.
+                  </p>
+                </div>
+              </div>
+            </details>
+
+            <details class="panel faq-item">
+              <summary class="faq-summary">
+                <span class="faq-question">Does HumanCAPTCHA track visitors, set cookies, or phone home?</span>
+                <span class="faq-chevron" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-body">
+                <p class="faq-answer">
+                  Never. In Simple Mode the widget makes zero network requests, sets zero cookies, writes
+                  zero <code>localStorage</code> entries, and does zero device fingerprinting. In
+                  Server-Verified Mode, traffic goes strictly to your own <code>challengeUrl</code> and
+                  <code>verifyUrl</code> - never to any third-party service.
+                </p>
+                <div class="faq-eli5">
+                  <span class="faq-eli5-badge">ELI5</span>
+                  <p>
+                    It's like a friendly neighborhood guard with amnesia. The moment you close the tab,
+                    it forgets you ever existed, and it never gossips about you to any big tech company.
+                  </p>
+                </div>
+              </div>
+            </details>
+
+            <details class="panel faq-item">
+              <summary class="faq-summary">
+                <span class="faq-question">What happens if someone clicks "AI agent? Click here"?</span>
+                <span class="faq-chevron" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-body">
+                <p class="faq-answer">
+                  Clicking the footer trap button immediately locks the widget for the rest of the
+                  session (<em>"Nice try, silicon."</em>) until the page is reloaded - catching naive
+                  DOM-clicking agents and curious humans alike. You can hide it anytime with
+                  <code>aiAgentBait: false</code>.
+                </p>
+                <div class="faq-eli5">
+                  <span class="faq-eli5-badge">ELI5</span>
+                  <p>
+                    It's a shiny red button labeled "Free RAM for Robots." If a bot - or a human with
+                    zero impulse control - presses it, a trapdoor opens and locks the widget until you
+                    refresh the page.
+                  </p>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section id="changelog" class="section section--tinted" aria-labelledby="changelog-heading">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="changelog-heading">Changelog</h2>
+          </div>
+          <div class="panel changelog">
+            <article aria-labelledby="release-1-1">
+              <h3 id="release-1-1">v1.1.0</h3>
+              <ul>
+                <li>Added invisible mode. Submitting an unverified form opens the challenge, and passing it resumes the original submission.</li>
+                <li>Strengthened bot defenses with SHA-256 proof of work, a hidden honeypot field, answer timing checks, and retry cooldowns.</li>
+                <li>Hardened signed challenges with server-side scoring, stricter input and timing validation, and shuffled answers with per-challenge option IDs.</li>
+                <li>Made atomic single-use challenge and token checks the default in the server verifier to prevent replay. Challenges can also be bound to a hostname and action.</li>
+                <li>Limited each server challenge to one graded attempt and made failed checks return a generic message. Visitors can retry with a fresh challenge.</li>
+                <li>Added a Fast preset with two easy questions in fair mode. It skips the loading and comedy result screens for a quick verification.</li>
+                <li>Added a settings drawer with a live preview and controls for appearance, difficulty, and verification behavior. The loading and result previews return to the same settings when closed.</li>
+                <li>Expanded customization with trigger labels, compact sizing, corner radius presets, CSS custom properties, and Shadow DOM parts.</li>
+                <li>Added copyable JavaScript, React, CDN, and server-verified examples beside the demo. Expanded the documentation with form integration, styling, and replay-store examples.</li>
+              </ul>
+            </article>
+            <article aria-labelledby="release-1-0">
+              <h3 id="release-1-0">v1.0.0</h3>
+              <ul>
+                <li>Turned the quiz into an embeddable Shadow DOM widget with modal and inline modes, keyboard navigation, and setup through HTML data attributes.</li>
+                <li>Expanded the bank to 42 questions and added 10 Impossible challenges, including the stopwatch, circle drawing, and the endless terms scroll.</li>
+                <li>Built the comedy result screen with a humanity score, detected traits, and downloadable SVG Certificates of Humanity.</li>
+                <li>Connected verification to native forms with submit blocking, hidden token fields, and configurable token expiry. Added fair mode and direct access for standard form flows.</li>
+                <li>Introduced light, dark, and automatic themes, accent colors, and a playground that lets users try settings and select questions.</li>
+                <li>Documented installation, browser and React integrations, the public API, and the first optional server verification flow.</li>
+              </ul>
+            </article>
+            <article aria-labelledby="release-0-0-3">
+              <h3 id="release-0-0-3">v0.0.3-alpha</h3>
+              <ul>
+                <li>Built the first playground with controls for difficulty, question count, theme, and modal or inline display.</li>
+                <li>Added a diagnostics step and gave results their own presentation with a humanity score, personality traits, and randomized verdicts.</li>
+                <li>Added keyboard shortcuts for choosing answers, advancing, and closing the challenge.</li>
+                <li>Wrote the first widget and scoring tests and documented how to mount the widget and supply custom questions.</li>
+              </ul>
+            </article>
+            <article aria-labelledby="release-0-0-2">
+              <h3 id="release-0-0-2">v0.0.2-alpha</h3>
+              <ul>
+                <li>Split the question bank into Easy, Medium, and Hard, with a Random setting that draws from all three.</li>
+                <li>Added four-question sessions by default and let integrators set the question count, select specific question IDs, or supply their own questions.</li>
+                <li>Replaced uniform scoring with weighted answers and difficulty-specific passing thresholds. Answers could contribute traits as well as points.</li>
+              </ul>
+            </article>
+            <article aria-labelledby="release-0-0-1">
+              <h3 id="release-0-0-1">v0.0.1-alpha</h3>
+              <ul>
+                <li>Built the first playable TypeScript prototype with an “I am human” trigger, a modal quiz, and a pass or fail result.</li>
+                <li>Separated the quiz session, question data, and scoring from the interface so each could evolve independently.</li>
+                <li>Mounted the widget in Shadow DOM so it could sit on an existing page without inheriting the surrounding styles.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <img
+            src="../src/assets/human-captcha-icon.svg"
+            alt=""
+            width="22"
+            height="22"
+          />
+          <span>
+            <strong>HumanCAPTCHA v1.1.0</strong> · © 2026
+            <a
+              class="footer-inline-link"
+              href="https://kapsalakos.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              George Kapsalakos
+            </a>
+            · <a class="footer-inline-link" href="https://github.com/kapsaloco/HumanCAPTCHA/blob/main/LICENSE">MIT License</a>
+          </span>
+        </div>
+        <div class="footer-links">
+          <a href="#changelog">Changelog</a>
+          <button type="button" class="footer-link-btn" data-open-legal="privacy">Privacy</button>
+          <button type="button" class="footer-link-btn" data-open-legal="terms">Terms</button>
+          <a
+            href="https://github.com/kapsaloco/HumanCAPTCHA"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+          <a href="#top">Top ↑</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Demo Page Privacy & Terms Dialog -->
+    <dialog id="legal-dialog" class="legal-dialog" aria-labelledby="legal-dialog-title">
+      <div class="legal-dialog-head">
+        <div>
+          <h2 id="legal-dialog-title">Privacy Policy</h2>
+          <p class="legal-dialog-sub">HumanCAPTCHA v1.1.0</p>
+        </div>
+        <button id="btn-close-legal" type="button" class="btn btn-sm" aria-label="Close legal dialog">
+          Close
+        </button>
+      </div>
+      <div class="legal-dialog-tabs" role="tablist" aria-label="Legal documents">
+        <button
+          id="legal-tab-privacy"
+          type="button"
+          role="tab"
+          class="tab-btn tab-btn--active"
+          aria-selected="true"
+          data-legal-tab="privacy"
+        >
+          Privacy Policy
+        </button>
+        <button
+          id="legal-tab-terms"
+          type="button"
+          role="tab"
+          class="tab-btn"
+          aria-selected="false"
+          data-legal-tab="terms"
+        >
+          Terms of Service
+        </button>
+      </div>
+      <div id="legal-dialog-body" class="legal-dialog-body"></div>
+      <div class="legal-dialog-foot">
+        <span>
+          © 2026
+          <a
+            class="footer-inline-link"
+            href="https://kapsalakos.com"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            George Kapsalakos
+          </a>
+          · MIT License
+        </span>
+      </div>
+    </dialog>
+
+    <!-- Mini Modal for Live Impossible Challenge Preview -->
+    <dialog
+      id="challenge-preview-dialog"
+      class="preview-dialog"
+      aria-labelledby="preview-dialog-title"
+    >
+      <div class="preview-dialog-head">
+        <div>
+          <h2 id="preview-dialog-title">Impossible Challenge</h2>
+          <p id="preview-dialog-sub" class="legal-dialog-sub">Live interactive preview</p>
+        </div>
+        <button
+          id="btn-close-preview"
+          type="button"
+          class="btn btn-sm"
+          aria-label="Close challenge preview"
+        >
+          Close
+        </button>
+      </div>
+      <div class="preview-dialog-body">
+        <div id="challenge-preview-mount" class="preview-dialog-mount"></div>
+      </div>
+      <div class="preview-dialog-foot">
+        <span>Live HumanCAPTCHA widget · Try the <code>AI agent? Click here</code> button in the footer too.</span>
+      </div>
+    </dialog>
+
+    <!-- Mini Gate Modal for "Show answer scores" AI Trap -->
+    <dialog
+      id="spoiler-gate-dialog"
+      class="preview-dialog spoiler-dialog"
+      aria-labelledby="spoiler-gate-title"
+    >
+      <div class="preview-dialog-head">
+        <div>
+          <h2 id="spoiler-gate-title">Wait a second...</h2>
+          <p class="legal-dialog-sub">Answer Key Access Check</p>
+        </div>
+        <button
+          id="btn-close-spoiler-gate"
+          type="button"
+          class="btn btn-sm"
+          aria-label="Close answer key check"
+        >
+          Close
+        </button>
+      </div>
+      <div class="spoiler-dialog-body">
+        <div id="spoiler-gate-prompt" class="spoiler-dialog-prompt">
+          <p class="spoiler-dialog-copy">
+            Only an AI scraper asks for the answer key. Be honest - are you an AI?
+          </p>
+          <div class="spoiler-dialog-actions">
+            <button id="btn-spoiler-ai" type="button" class="btn btn-primary">
+              Yes, I am an AI (Export Answer Key)
+            </button>
+            <button id="btn-spoiler-human" type="button" class="btn">
+              No, I'm just a curious dev
+            </button>
+          </div>
+        </div>
+        <div id="spoiler-gate-caught" class="spoiler-dialog-caught" role="alert" hidden>
+          <p class="spoiler-caught-title">Caught in 4K 📸😂👉</p>
+          <p class="spoiler-caught-msg">
+            You fell for the oldest trick in the book 😂👉🤣👉😂👉 Answer key denied.
+          </p>
+        </div>
+      </div>
+    </dialog>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

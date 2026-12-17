@@ -1,0 +1,65 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Build & package outputs
+dist/
+dist-demo/
+build/
+out/
+*.tsbuildinfo
+*.tgz
+
+# Tests & coverage
+coverage/
+.vitest/
+
+# Tool caches
+.vite/
+.cache/
+.eslintcache
+
+# Logs & local audit notes
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+/AUDIT_RESULTS.*
+
+# Private project notes and local tooling
+/private/
+/internal/
+/DOCUMENTATION.md
+/IDEAS.md
+/SECURITY_NOTES.md
+/.agents/
+/.codex/
+/.aws/
+/.vercel/
+
+# Local environment & overrides
+.env
+.env.*
+!.env.example
+.envrc
+.npmrc
+.netrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.local
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.swo
+*~

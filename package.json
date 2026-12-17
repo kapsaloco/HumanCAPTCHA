@@ -1,0 +1,72 @@
+{
+  "name": "human-captcha",
+  "version": "1.1.0",
+  "description": "Prove that you are human. Whatever that means. A lightweight, embeddable Shadow DOM CAPTCHA library with Proof-of-Work and optional server verification.",
+  "type": "module",
+  "sideEffects": [
+    "./dist/human-captcha.js",
+    "./dist/human-captcha.umd.cjs",
+    "./dist/human-captcha.global.js"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/human-captcha.umd.cjs",
+  "module": "./dist/human-captcha.js",
+  "unpkg": "./dist/human-captcha.global.js",
+  "jsdelivr": "./dist/human-captcha.global.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/human-captcha.js",
+      "require": "./dist/human-captcha.umd.cjs"
+    },
+    "./server": {
+      "types": "./dist/server/index.d.ts",
+      "import": "./dist/server.js",
+      "require": "./dist/server.cjs"
+    }
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && vite build --config vite.server.config.ts",
+    "build:demo": "vite build --config vite.demo.config.ts",
+    "preview:demo": "vite preview --config vite.demo.config.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kapsaloco/HumanCAPTCHA.git"
+  },
+  "keywords": [
+    "captcha",
+    "anti-bot",
+    "proof-of-work",
+    "shadow-dom",
+    "typescript",
+    "widget"
+  ],
+  "author": {
+    "name": "George Kapsalakos",
+    "url": "https://kapsalakos.com"
+  },
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/kapsaloco/HumanCAPTCHA/issues"
+  },
+  "homepage": "https://kapsaloco.github.io/HumanCAPTCHA/",
+  "devDependencies": {
+    "jsdom": "^31.3.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.3",
+    "vite-plugin-dts": "^5.1.2",
+    "vitest": "^5.1.2"
+  }
+}
