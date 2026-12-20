@@ -1,6 +1,6 @@
 {
   "name": "human-captcha",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Prove that you are human. Whatever that means. A lightweight, embeddable Shadow DOM CAPTCHA library with Proof-of-Work and optional server verification.",
   "type": "module",
   "sideEffects": [
